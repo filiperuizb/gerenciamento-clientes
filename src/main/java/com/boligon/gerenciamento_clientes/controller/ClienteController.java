@@ -44,4 +44,10 @@ public class ClienteController {
         clienteService.deleteById(id);
         return ResponseEntity.status(204).build();
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ClienteEntity> atualizar(@PathVariable Long id, @RequestBody ClienteEntity atualizarCliente) {
+        ClienteEntity entity = clienteService.atualizar(id, atualizarCliente);
+        return ResponseEntity.ok(entity);
+    }
 }

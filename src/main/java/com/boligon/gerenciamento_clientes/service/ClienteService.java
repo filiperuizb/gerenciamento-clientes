@@ -29,4 +29,14 @@ public class ClienteService {
     public void deleteById(Long id) {
         clienteRepository.deleteById(id);
     }
+
+    public ClienteEntity atualizar(Long id, ClienteEntity atualizarCliente) {
+        ClienteEntity entity = clienteRepository.findById(id).get();
+
+        entity.setName(atualizarCliente.getName());
+        entity.setEmail(atualizarCliente.getEmail());
+        entity.setPhone(atualizarCliente.getPhone());
+
+        return clienteRepository.save(entity);
+    }
 }
